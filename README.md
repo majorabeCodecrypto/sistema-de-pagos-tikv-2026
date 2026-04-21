@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Uniswap Token Swapping dApp
 
-## Getting Started
+A Next.js web application that enables token swapping using Uniswap V3 on a local Ethereum fork.
 
-First, run the development server:
+## Quick Start
 
+### 1. Copy Environment Variables
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Start Anvil (Terminal 1)
+```bash
+anvil --fork-url https://eth-mainnet.g.alchemy.com/v2/URwVUZzOCPXdBVPURkr_6 \
+      --fork-block-number 21000000 \
+      --accounts 5 \
+      --balance 100
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Start Dev Server (Terminal 2)
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## Features
 
-To learn more about Next.js, take a look at the following resources:
+✅ Swap tokens using Uniswap V3  
+✅ Real-time token balance fetching  
+✅ Dark/Light mode support  
+✅ Responsive design (mobile → desktop)  
+✅ Transaction status tracking  
+✅ Full TypeScript support  
+✅ Wagmi + Viem integration  
+✅ shadcn/ui components  
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+├── app/                    # Next.js app directory
+│   ├── layout.tsx         # Root layout with Providers
+│   ├── page.tsx           # Main swap interface
+│   └── providers.tsx      # Wagmi configuration
+├── components/            # React components
+│   ├── SwapForm.tsx       # Swap form component
+│   ├── TokenSelector.tsx  # Token selection
+│   ├── TokenBalances.tsx  # Balance display
+│   ├── TransactionStatus.tsx # Tx status
+│   └── WalletButton.tsx   # Wallet connection
+├── hooks/                 # Custom React hooks
+│   └── useTokenBalance.ts # Fetch token balance
+├── lib/                   # Utilities
+│   ├── tokens.ts          # Token definitions
+│   └── uniswap.ts         # Uniswap utilities
+├── types/                 # TypeScript types
+└── scripts/               # Helper scripts
+    └── fund-accounts.ts   # Fund test accounts
+```
 
-## Deploy on Vercel
+## Commands
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run dev    # Start dev server
+npm run build  # Production build
+npm run start  # Start prod server
+npm run lint   # Run ESLint
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Setup MetaMask
+
+Add Anvil network to MetaMask:
+- **Name**: Anvil
+- **RPC URL**: http://localhost:8545
+- **Chain ID**: 31337
+- **Currency**: ETH
+
+## Token Addresses
+
+- DAI: `0x6B175474E89094C44Da98b954EedeAC495271d0F`
+- WETH: `0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2`
+- USDC: `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48`
+
+## Troubleshooting
+
+**MetaMask won't connect?**
+- Verify Anvil is running on `http://localhost:8545`
+- Add Anvil network to MetaMask
+
+**No token balance?**
+- Refresh the page
+- Ensure you're connected to the right account
+
+**Swap fails?**
+- Check your token balance
+- Verify slippage tolerance is reasonable
